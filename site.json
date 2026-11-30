@@ -1,0 +1,128 @@
+{
+  "$schema": "./site.schema.json",
+
+  "negocio": {
+    "nome": "Cerrado",
+    "complemento": "Barber Club",
+    "cidade": "Uberlândia – MG",
+    "desde": 2016
+  },
+
+  "seo": {
+    "titulo": "Cerrado Barber Club · Barbearia em Uberlândia",
+    "descricao": "Barbearia premium em Uberlândia-MG. Corte, barba, tratamentos e ambiente exclusivo. Agende pelo WhatsApp."
+  },
+
+  "tema": "escuro",
+  "fontes": "classico",
+  "cores": {
+    "fundo": "#0f0d0b",
+    "fundoAlternativo": "#16130f",
+    "cartao": "#1d1914",
+    "borda": "#2e2820",
+    "texto": "#ece6dc",
+    "textoSuave": "#a59c8e",
+    "destaque": "#c9a45c"
+  },
+
+  "whatsapp": {
+    "numero": "5534900000000",
+    "mensagem": "Olá! Quero agendar um horário."
+  },
+
+  "hero": {
+    "selo": "Uberlândia · MG · desde 2016",
+    "titulo": "A arte do corte,",
+    "tituloDestaque": "no tempo certo.",
+    "texto": "Barbearia de padrão clássico com técnica contemporânea. Ambiente reservado, café coado na hora e profissionais que escutam antes de cortar.",
+    "numeros": [
+      { "valor": "4,9", "rotulo": "nota no Google" },
+      { "valor": "12 mil+", "rotulo": "atendimentos" },
+      { "valor": "6", "rotulo": "barbeiros" }
+    ]
+  },
+
+  "diferenciais": [
+    { "icone": "relogio", "titulo": "Hora marcada", "texto": "Sem fila: chegou, é atendido." },
+    { "icone": "cafe", "titulo": "Café & cerveja", "texto": "Cortesia da casa enquanto espera." },
+    { "icone": "carro", "titulo": "Estacionamento", "texto": "Vagas exclusivas na porta." },
+    { "icone": "estrela", "titulo": "Produtos premium", "texto": "Linhas profissionais importadas." }
+  ],
+
+  "servicos": {
+    "titulo": "Cuidado completo,",
+    "tituloDestaque": "do corte ao acabamento.",
+    "itens": [
+      { "titulo": "Corte clássico & moderno", "texto": "Tesoura, máquina ou navalha. Do social ao fade degradê, com lavagem e finalização inclusas." },
+      { "titulo": "Barba terapia", "texto": "Toalha quente, óleo pré-barba, navalha e balm hidratante. Um ritual de 40 minutos." },
+      { "titulo": "Pigmentação & coloração", "texto": "Cobertura de falhas na barba e cabelo com acabamento natural e duradouro." },
+      { "titulo": "Tratamentos capilares", "texto": "Hidratação, limpeza de couro cabeludo e selagem para fios mais fortes e alinhados." },
+      { "titulo": "Sobrancelha & limpeza de pele", "texto": "Design na navalha ou linha e limpeza facial com máscara de carvão." },
+      { "titulo": "Dia do noivo", "texto": "Pacote exclusivo com corte, barba, tratamento facial, drinks e espaço reservado para os padrinhos." }
+    ]
+  },
+
+  "precos": {
+    "titulo": "Valores",
+    "tituloDestaque": "transparentes.",
+    "observacao": "Preços de exemplo. Consulte valores atualizados pelo WhatsApp.",
+    "tituloLista": "Avulsos",
+    "avulsos": [
+      { "nome": "Corte masculino", "preco": 55 },
+      { "nome": "Corte + lavagem + finalização", "preco": 65 },
+      { "nome": "Barba tradicional", "preco": 45 },
+      { "nome": "Barba terapia (toalha quente)", "preco": 60 },
+      { "nome": "Pezinho / acabamento", "preco": 20 },
+      { "nome": "Sobrancelha na navalha", "preco": 20 },
+      { "nome": "Pigmentação de barba", "preco": 40 },
+      { "nome": "Hidratação capilar", "preco": 35 },
+      { "nome": "Corte infantil (até 12 anos)", "preco": 45 }
+    ],
+    "planos": [
+      {
+        "nome": "Combo Essencial",
+        "descricao": "Corte + barba tradicional",
+        "preco": 90,
+        "botao": "Agendar combo",
+        "mensagem": "Olá! Quero agendar o Combo Essencial."
+      },
+      {
+        "nome": "Clube Cerrado",
+        "descricao": "Assinatura mensal: cortes e barbas ilimitados, de terça a quinta.",
+        "preco": 159,
+        "sufixo": "/mês",
+        "destaque": true,
+        "selo": "Mais escolhido",
+        "itens": ["Cortes ilimitados", "Barbas ilimitadas", "10% off em produtos", "Prioridade na agenda"],
+        "botao": "Quero ser assinante",
+        "mensagem": "Olá! Quero saber mais sobre o Clube Cerrado."
+      }
+    ]
+  },
+
+  "depoimentos": {
+    "titulo": "Quem senta na cadeira",
+    "tituloDestaque": "volta.",
+    "itens": [
+      { "nome": "Rafael M.", "bairro": "Santa Mônica", "estrelas": 5, "texto": "Melhor degradê que já fiz em Uberlândia. Pontualidade impecável e o ambiente é outro nível." },
+      { "nome": "Lucas H.", "bairro": "Jardim Karaíba", "estrelas": 5, "texto": "Fiz o Dia do Noivo com meus padrinhos. Atendimento cuidadoso do começo ao fim, todo mundo saiu impecável." },
+      { "nome": "Gustavo A.", "bairro": "Centro", "estrelas": 5, "texto": "Assino o Clube há um ano. Vale cada centavo: barba sempre alinhada e nunca espero mais de cinco minutos." }
+    ]
+  },
+
+  "localizacao": {
+    "titulo": "No coração",
+    "tituloDestaque": "de Uberlândia.",
+    "endereco": ["Av. Rondon Pacheco, 0000 · Santa Mônica", "Uberlândia – MG"],
+    "horarios": ["Ter a Sex · 9h às 20h", "Sábado · 8h às 18h", "Dom e Seg · fechado"],
+    "telefoneVisivel": "(34) 90000-0000",
+    "instagram": "cerradobarberclub",
+    "mapa": "Av. Rondon Pacheco, Uberlândia - MG"
+  },
+
+  "chamadaFinal": {
+    "titulo": "Seu próximo corte",
+    "tituloDestaque": "começa com uma mensagem.",
+    "botao": "Chamar no WhatsApp"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cerrado-barber-club",
+  "private": true,
+  "description": "Gerador de landing page a partir de site.json",
+  "scripts": {
+    "gerar": "node gerar.js",
+    "dev": "node gerar.js --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
