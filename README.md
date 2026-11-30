@@ -52,6 +52,8 @@ A pasta de saída recebe `index.html` e `style.css`, pronta para subir em qualqu
 | `whatsapp` | Número (aceita `+55 (34) 99999-9999`) e mensagem pronta |
 | `hero` | Chamada principal, texto, números de destaque |
 | `diferenciais` | Faixa com ícones: `relogio`, `cafe`, `carro`, `estrela`, `tesoura`, `cartao`, `wifi`, `local`, `arCondicionado`, `crianca`, `calendario`, `presente` |
+| `seo` | Título e descrição do Google. Com `url` (endereço público) e `imagem` (1200x630, ex.: `og.jpg`), o link mostra foto quando mandado no WhatsApp |
+| `demo` | Só para sites de exemplo: faixa no topo com link para o **seu** WhatsApp (`texto`, `numero`, `botao`, `mensagem`, `credito`). Apague no site de um cliente |
 | `servicos`, `precos`, `depoimentos`, `localizacao`, `chamadaFinal` | Seções opcionais: apague do JSON e elas somem da página e do menu |
 
 Cada plano em `precos.planos` pode ter sua própria mensagem de WhatsApp (`mensagem`).

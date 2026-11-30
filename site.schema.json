@@ -29,7 +29,9 @@
       "type": "object",
       "properties": {
         "titulo": { "type": "string", "description": "Título da aba e do Google." },
-        "descricao": { "type": "string", "description": "Descrição para Google e compartilhamento no WhatsApp." }
+        "descricao": { "type": "string", "description": "Descrição para Google e compartilhamento no WhatsApp." },
+        "url": { "type": "string", "description": "Endereço público do site (ex.: https://usuario.github.io/projeto/). Necessário para a imagem aparecer no WhatsApp." },
+        "imagem": { "type": "string", "description": "Imagem 1200x630 da prévia no WhatsApp/Instagram. Caminho relativo (og.png) ou URL completa." }
       }
     },
     "moeda": { "type": "string", "default": "R$" },
@@ -187,6 +189,18 @@
         "instagram": { "type": "string", "description": "Usuário, com ou sem @." },
         "email": { "type": "string" },
         "mapa": { "type": "string", "description": "O que pesquisar no Google Maps (endereço ou nome do lugar)." }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "description": "Só para sites de exemplo: faixa no topo avisando que é demonstração, com link para o SEU WhatsApp. Apague este bloco no site de um cliente.",
+      "required": ["texto", "numero"],
+      "properties": {
+        "texto": { "type": "string", "description": "Ex.: Site de exemplo feito para barbearias de Uberlândia." },
+        "botao": { "type": "string", "default": "Quero um assim" },
+        "numero": { "type": "string", "description": "Seu WhatsApp, 55 + DDD + número." },
+        "mensagem": { "type": "string", "description": "Mensagem que chega para você quando clicam." },
+        "credito": { "type": "string", "description": "Texto no rodapé (ex.: Site feito por Felipe Cunha). Opcional." }
       }
     },
     "chamadaFinal": {

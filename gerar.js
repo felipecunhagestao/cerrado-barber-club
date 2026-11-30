@@ -129,6 +129,17 @@ function validar(d) {
     for (const k of ['titulos', 'texto', 'url']) if (!d.fontes[k]) erros.push(`"fontes.${k}" é obrigatório quando "fontes" é um objeto.`);
   }
 
+  if (d.seo?.url && !/^https?:\/\//.test(d.seo.url)) erros.push(`"seo.url" deve começar com https://. Recebido: ${d.seo.url}`);
+  if (d.seo?.imagem && !d.seo?.url && !/^https?:\/\//.test(d.seo.imagem)) {
+    erros.push(`"seo.imagem" precisa de "seo.url" (o WhatsApp só mostra a imagem com endereço completo).`);
+  }
+  if (d.demo) {
+    if (!d.demo.texto) erros.push(`"demo.texto" é obrigatório quando "demo" existe.`);
+    const nDemo = String(d.demo.numero ?? '').replace(/\D/g, '');
+    if (!nDemo) erros.push(`"demo.numero" é obrigatório quando "demo" existe.`);
+    else if (nDemo.length < 12 || nDemo.length > 13) erros.push(`"demo.numero" deve ter 55 + DDD + número (12 ou 13 dígitos). Recebido: ${nDemo.length} dígitos.`);
+  }
+
   lista(d.diferenciais).forEach((item, i) => {
     if (item.icone && !ICONES[item.icone]) erros.push(`"diferenciais[${i}].icone" = "${item.icone}" não existe. Use: ${Object.keys(ICONES).join(', ')}.`);
   });
@@ -336,6 +347,31 @@ function gerarHtml(d) {
   const seo = d.seo || {};
   const tituloPagina = seo.titulo || `${nomeCompleto}${n.cidade ? ` · ${n.cidade}` : ''}`;
   const descricao = seo.descricao || h.texto || '';
+  const urlSite = seo.url ? seo.url.replace(/\/?$/, '/') : '';
+  const imagemSeo = seo.imagem
+    ? (/^https?:\/\//.test(seo.imagem) ? seo.imagem : urlSite + seo.imagem.replace(/^\.?\//, ''))
+    : '';
+  const metasExtras = [
+    urlSite && `<meta property="og:url" content="${esc(urlSite)}">`,
+    urlSite && `<link rel="canonical" href="${esc(urlSite)}">`,
+    imagemSeo && `<meta property="og:image" content="${esc(imagemSeo)}">`,
+    imagemSeo && `<meta property="og:image:width" content="1200">`,
+    imagemSeo && `<meta property="og:image:height" content="630">`,
+    `<meta name="twitter:card" content="${imagemSeo ? 'summary_large_image' : 'summary'}">`,
+    `<meta property="og:locale" content="pt_BR">`,
+  ].filter(Boolean);
+  const demo = d.demo;
+  const waDemo = demo
+    ? `https://wa.me/${String(demo.numero).replace(/\D/g, '')}?text=${encodeURIComponent(demo.mensagem || `Olá! Vi o site de exemplo ${nomeCompleto} e quero um assim.`)}`
+    : '';
+  const barraDemo = demo ? `
+  <div class="demo-bar" role="note">
+    <div class="container demo-bar__inner">
+      <span>${esc(demo.texto)}</span>
+      <a href="${esc(waDemo)}" target="_blank" rel="noopener">${esc(demo.botao || 'Quero um assim')} →</a>
+    </div>
+  </div>
+` : '';
   const botaoHero = h.botao || 'Agendar pelo WhatsApp';
   const segundoBotao = temAvulsos || temPlanos
     ? `<a href="#precos" class="btn btn--ghost">${esc(h.botaoSecundario || 'Ver preços')}</a>`
@@ -353,6 +389,7 @@ function gerarHtml(d) {
   <meta property="og:title" content="${esc(tituloPagina)}">
   <meta property="og:description" content="${esc(descricao)}">
   <meta property="og:type" content="website">
+  ${metasExtras.join('\n  ')}
   <link rel="icon" href="${esc(favicon)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -360,8 +397,8 @@ function gerarHtml(d) {
   <link rel="stylesheet" href="style.css">
   <style>html[data-tema]{${vars.join(';')}}</style>
 </head>
-<body>
-
+<body${demo ? ' class="com-demo"' : ''}>
+${barraDemo}
   <header class="topbar">
     <div class="container topbar__inner">
       <a href="#inicio" class="brand" aria-label="${esc(nomeCompleto)}, início">
@@ -407,6 +444,7 @@ ${secoes.join('\n')}
     <div class="container footer__inner">
       <a href="#inicio" class="brand">${marca}</a>
       <p>© ${new Date().getFullYear()} ${esc(nomeCompleto)}${n.cidade ? ` · ${esc(n.cidade)}` : ''}</p>
+      ${demo?.credito ? `<p class="footer__credito"><a href="${esc(waDemo)}" target="_blank" rel="noopener">${esc(demo.credito)}</a></p>` : ''}
     </div>
   </footer>
 
@@ -454,6 +492,16 @@ function gerar() {
   const cssOrigem = path.join(__dirname, 'style.css');
   const cssDestino = path.join(pastaSaida, 'style.css');
   if (path.resolve(cssOrigem) !== path.resolve(cssDestino)) fs.copyFileSync(cssOrigem, cssDestino);
+  const img = dados.seo?.imagem;
+  if (img && !/^https?:\/\//.test(img)) {
+    const imgOrigem = path.resolve(path.dirname(arquivoJson), img);
+    const imgDestino = path.join(pastaSaida, img.replace(/^\.?\//, ''));
+    if (!fs.existsSync(imgOrigem)) console.warn(`! "seo.imagem" aponta para ${img}, mas o arquivo não existe.`);
+    else if (path.resolve(imgOrigem) !== path.resolve(imgDestino)) {
+      fs.mkdirSync(path.dirname(imgDestino), { recursive: true });
+      fs.copyFileSync(imgOrigem, imgDestino);
+    }
+  }
 
   const quando = new Date().toLocaleTimeString('pt-BR');
   console.log(`✓ ${quando} · site gerado em ${path.relative(process.cwd(), path.join(pastaSaida, 'index.html')) || 'index.html'}`);
