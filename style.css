@@ -45,7 +45,7 @@ html[data-tema="claro"] .map iframe { filter: grayscale(.4) contrast(.95); }
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--demo-h, 0px)); }
 
 body {
   margin: 0;
@@ -131,7 +131,7 @@ em {
 /* ---------- Cabeçalho ---------- */
 .topbar {
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: var(--demo-h, 0px) 0 auto 0;
   z-index: 50;
   height: var(--header-h);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
@@ -198,7 +198,7 @@ em {
 
 .nav {
   position: fixed;
-  top: var(--header-h);
+  top: calc(var(--header-h) + var(--demo-h, 0px));
   left: 0;
   right: 0;
   display: flex;
@@ -226,7 +226,7 @@ em {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-h) + 48px) 0 64px;
+  padding: calc(var(--header-h) + var(--demo-h, 0px) + 48px) 0 64px;
   overflow: hidden;
   background:
     radial-gradient(120% 70% at 85% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
@@ -534,6 +534,31 @@ em {
   text-align: center;
 }
 .footer p { color: var(--muted); font-size: 13px; }
+
+/* ---------- Faixa de site demonstrativo (campo "demo") ---------- */
+.com-demo { --demo-h: 36px; }
+.demo-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  height: var(--demo-h);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.demo-bar__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.demo-bar__inner span { overflow: hidden; text-overflow: ellipsis; }
+.demo-bar a { text-decoration: underline; text-underline-offset: 3px; flex-shrink: 0; }
+.footer__credito a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- WhatsApp flutuante ---------- */
 .whats-float {

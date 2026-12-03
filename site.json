@@ -10,7 +10,9 @@
 
   "seo": {
     "titulo": "Cerrado Barber Club · Barbearia em Uberlândia",
-    "descricao": "Barbearia premium em Uberlândia-MG. Corte, barba, tratamentos e ambiente exclusivo. Agende pelo WhatsApp."
+    "descricao": "Barbearia premium em Uberlândia-MG. Corte, barba, tratamentos e ambiente exclusivo. Agende pelo WhatsApp.",
+    "url": "https://felipecunhagestao.github.io/cerrado-barber-club/",
+    "imagem": "og.jpg"
   },
 
   "tema": "escuro",
